@@ -6,6 +6,7 @@ window.SITE = {
   whatsapp: "201283282006",           // international format, no +
   whatsappMessage: "Hi Maria, I saw your portfolio and I'd like to talk. ",
 
+  brandMark: window.__IMG["7arch-mark.png"],
   links: { brand: "https://urban-laurel-fg57.here.now/" },
 
   profile: {
@@ -13,7 +14,7 @@ window.SITE = {
     role: "Web designer & developer",
     tag: "Founder of 7.arch",           // small label on the photo; leave empty to hide
     intro: "I design and build websites, from the first sketch to the live link. This is my portfolio: the projects I've made and the skills I use.",
-    photo: window.__IMG["maria_c1201.jpg"],                        // e.g. "maria.jpg"  (leave empty for the monogram)
+    photo: window.__IMG["maria_c1201.jpg"],                        // e.g. window.__IMG["maria.jpg"]  (leave empty for the monogram)
     bio: "I'm a web designer and developer. I like websites that work beautifully on every screen, are clear to use and unmistakably the brand's own. Under my brand 7.arch I build sites for small businesses, including online ordering that sends the order to WhatsApp.",
     education: [],                    // e.g. [{ title: "B.Sc. Computer Science", place: "University", years: "2021 - 2025" }]
     courses: [
@@ -57,7 +58,8 @@ window.SITE = {
         tags: ["علامة تجارية", "صفحة هبوط", "لوحة متحرّكة", "6 لغات، مع تبديل عربي/إنجليزي"]
       },
       highlights: [],
-      images: { desktop: window.__IMG["nexora-desktop.jpg"], phone: window.__IMG["nexora-phone.jpg"], extra: [] }
+      images: { desktop: window.__IMG["nexora-desktop.jpg"], phone: window.__IMG["nexora-phone.jpg"], extra: [] },
+      logo: window.__IMG["7arch-logo.png"], logoBg: "#0a0a0a"
     }
 
     /* More projects (Secret Scent, EasyOrder, Framer...) go here, same shape:
@@ -89,7 +91,7 @@ window.SITE = {
         "Fully right-to-left Arabic with an English switch"
       ],
       images: { desktop: window.__IMG["dan-desktop.jpg"], phone: window.__IMG["dan-m-hero.jpg"], extra: [] },
-      logo: window.__IMG["dan-logo.jpg"]
+      logo: window.__IMG["dan-logo-real.webp"], logoBg: "transparent"
     }
     ,
     {
@@ -106,7 +108,26 @@ window.SITE = {
         tags: ["EasyOrder", "متجر إلكتروني", "عناية بالبشرة وعطور", "كل الأجهزة"]
       },
       highlights: [],
-      images: { desktop: window.__IMG["secret-desktop.jpg"], phone: window.__IMG["secret-phone.jpg"], extra: [] }
+      images: { desktop: window.__IMG["secret-desktop.jpg"], phone: window.__IMG["secret-phone.jpg"], extra: [] },
+      logo: window.__IMG["secret-logo.png"], logoBg: "#f6efe6"
+    },
+    {
+      name: "MEMOK FINISHINGS",
+      kind: "Website for a finishing and decor company",
+      url: "https://memok-finishings.vercel.app/",
+      linkLabel: "Visit the live site",
+      blurb: "A website for an apartment and villa finishing company: services with photo galleries, a step-by-step process, photos of finished spaces, client reviews and a Book a visit button, in Arabic and English.",
+      tags: ["Arabic + English", "Service galleries", "Client reviews", "Book a visit"],
+      ar: {
+        kind: "موقع شركة تشطيبات وديكور",
+        linkLabel: "زيارة الموقع",
+        blurb: "موقع لشركة تشطيب شقق وفيلات: خدمات مع معارض صور، وخطوات العمل، وصور لمساحات منفّذة، وآراء العملاء، وزر لحجز زيارة، بالعربية والإنجليزية.",
+        tags: ["عربي + إنجليزي", "معارض صور للخدمات", "آراء العملاء", "حجز زيارة"]
+      },
+      highlights: [],
+      images: { desktop: window.__IMG["memok-desktop.jpg"], phone: window.__IMG["memok-phone.jpg"], extra: [] },
+      logo: window.__IMG["memok-logo.svg"], logoBg: "transparent"
+      /* video: { url: "https://www.facebook.com/..." }  <- optional video for any project */
     }
   ]
 };
