@@ -444,7 +444,7 @@ function render(){
 const words=(G(S.profile||{}).skills||[]).length?G(S.profile).skills:["Web design","Front-end development","Responsive layouts","Motion & interaction","Brand websites","WhatsApp ordering"];
 const row=words.map(w=>"<span>"+w+"</span>").join("");$("mt").innerHTML=row+row+row+row;
 /* projects */
-$("workSub").textContent=L==="ar"?"نماذج مختارة من مشاريعي، وكل مشروع يفتح نسخته المباشرة. المزيد من الأعمال متاح عند الطلب.":"Selected samples of my work, each linking to its live version. More projects available on request.";
+$("workSub").textContent=L==="ar"?"أحدث مشاريعي. كل مشروع بيفتح نسخته المباشرة، ولسه في كتير غيرهم.":"My latest projects. Each one opens its live version, with plenty more where these came from.";
 $("pj").innerHTML=P.map((p0,i)=>{const p=G(p0);
  const im=p.images||{},ex=(im.extra||[]).filter(Boolean);
  const tags=(p.tags||[]).map(t=>"<span>"+esc(t)+"</span>").join("");
