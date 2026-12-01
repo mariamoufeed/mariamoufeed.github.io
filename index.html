@@ -46,8 +46,20 @@ nav.sc{background:rgba(8,8,13,.72);backdrop-filter:blur(16px);-webkit-backdrop-f
 .burger i{top:21px}.burger i::before{content:"";left:0;top:-6px}
 .burger.on i{background:transparent}.burger.on i::before{top:0;transform:rotate(45deg)}
 .burger.on i::after{content:"";position:absolute;left:0;top:0;width:18px;height:2px;background:#fff;transform:rotate(-45deg)}
-.mm{position:fixed;inset:0;z-index:55;background:rgba(8,8,13,.96);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font-family:"Space Grotesk",sans-serif;font-size:32px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .35s}
-.mm.on{opacity:1;pointer-events:auto}
+.mmb{position:fixed;inset:0;z-index:54;background:rgba(6,6,10,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .35s}
+.mmb.on{opacity:1;pointer-events:auto}
+.mm{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(76vw,310px);z-index:55;background:radial-gradient(120% 40% at 10% 0%,rgba(255,106,92,.22),transparent 60%),radial-gradient(120% 40% at 90% 100%,rgba(123,92,255,.28),transparent 60%),#0b0b12;border-inline-start:1px solid rgba(255,255,255,.12);box-shadow:-20px 0 60px -10px rgba(123,92,255,.35);display:flex;flex-direction:column;gap:14px;padding:84px 16px 24px;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600;transform:translateX(105%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s;counter-reset:mi;overflow-y:auto}
+html[dir=rtl] .mm{transform:translateX(-105%);box-shadow:20px 0 60px -10px rgba(123,92,255,.35)}
+html .mm.on,html[dir=rtl] .mm.on{transform:none;visibility:visible;transition:transform .42s var(--ease),visibility 0s}
+.mm a{counter-increment:mi;position:relative;flex:0 0 auto;height:clamp(92px,15vh,128px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px;border-radius:22px;border:1.5px solid transparent;background:linear-gradient(#11111b,#11111b) padding-box,var(--grad) border-box;color:#fff;box-shadow:0 0 24px -6px rgba(255,106,92,.55),0 0 42px -12px rgba(123,92,255,.7),inset 0 0 26px -14px rgba(255,255,255,.25);opacity:0;transform:translateX(30px);transition:opacity .45s var(--ease),transform .45s var(--ease),box-shadow .3s;-webkit-tap-highlight-color:transparent;overflow:hidden}
+html[dir=rtl] .mm a{transform:translateX(-30px)}
+.mm a::before{content:"0" counter(mi);position:absolute;top:11px;inset-inline-start:20px;font-size:11px;letter-spacing:.18em;color:var(--a);font-weight:600}
+.mm a::after{content:"\2192";font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[dir=rtl] .mm a::after{content:"\2190"}
+.mm.on a,html[dir=rtl] .mm.on a{opacity:1;transform:none}
+.mm.on a:nth-of-type(1){transition-delay:.12s}.mm.on a:nth-of-type(2){transition-delay:.18s}.mm.on a:nth-of-type(3){transition-delay:.24s}.mm.on a:nth-of-type(4){transition-delay:.3s}
+.mm a:active{box-shadow:0 0 34px -2px rgba(255,106,92,.9),0 0 58px -8px rgba(123,92,255,.95),inset 0 0 26px -10px rgba(255,255,255,.35);transition-delay:0s}
+.mm .mml{align-self:center;margin-top:4px;font-size:15px;padding:10px 22px;margin-inline:0}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;animation:fl 14s ease-in-out infinite}
@@ -329,7 +341,8 @@ html[dir=rtl] .logo,html[dir=rtl] .num b{direction:ltr}
  <button class="lg" id="lang" type="button" aria-label="Switch language">العربية</button>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button>
 </div></nav>
-<div class="mm" id="mm"><a href="#work" data-t="4">Projects</a><a href="#about" data-t="5">About</a><a href="#services" data-t="6">What I do</a><a href="#contact" data-t="8">Contact</a></div>
+<div class="mmb" id="mmb"></div>
+<div class="mm" id="mm"><a href="#work" data-t="4">Projects</a><a href="#about" data-t="5">About</a><a href="#services" data-t="6">What I do</a><a href="#contact" data-t="8">Contact</a><button class="lg mml" id="lang2" type="button" aria-label="Switch language"></button></div>
 
 <header class="hero" id="top">
  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="gridbg"></div>
@@ -444,7 +457,7 @@ function render(){
 const words=(G(S.profile||{}).skills||[]).length?G(S.profile).skills:["Web design","Front-end development","Responsive layouts","Motion & interaction","Brand websites","WhatsApp ordering"];
 const row=words.map(w=>"<span>"+w+"</span>").join("");$("mt").innerHTML=row+row+row+row;
 /* projects */
-$("workSub").textContent=L==="ar"?"أحدث مشاريعي. كل مشروع بيفتح نسخته المباشرة، ولسه في كتير غيرهم.":"My latest projects. Each one opens its live version, with plenty more where these came from.";
+$("workSub").textContent=L==="ar"?"أحدث مشاريعي.":"My latest projects.";
 $("pj").innerHTML=P.map((p0,i)=>{const p=G(p0);
  const im=p.images||{},ex=(im.extra||[]).filter(Boolean);
  const tags=(p.tags||[]).map(t=>"<span>"+esc(t)+"</span>").join("");
@@ -483,9 +496,9 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>t.c
 const nav=$("nav"),pb=$("pbar"),fab=$("fab");
 const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle("sc",y>30);pb.style.width=(h>0?y/h*100:0)+"%";fab.classList.toggle("on",y>innerHeight*.7)};
 addEventListener("scroll",onS,{passive:true});onS();
-const bg=$("burger"),mm=$("mm");
-const tg=on=>{bg.classList.toggle("on",on);mm.classList.toggle("on",on);bg.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":""};
-bg.onclick=()=>tg(!mm.classList.contains("on"));mm.querySelectorAll("a").forEach(a=>a.onclick=()=>tg(false));
+const bg=$("burger"),mm=$("mm"),mmb=$("mmb");
+const tg=on=>{bg.classList.toggle("on",on);mm.classList.toggle("on",on);mmb.classList.toggle("on",on);bg.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":""};
+bg.onclick=()=>tg(!mm.classList.contains("on"));mmb.onclick=()=>tg(false);{const l1=$("lang"),l2=$("lang2");if(l1&&l2){l2.textContent=l1.textContent;new MutationObserver(()=>l2.textContent=l1.textContent).observe(l1,{childList:true,characterData:true,subtree:true});l2.onclick=()=>{l1.click();tg(false)}}}mm.querySelectorAll("a").forEach(a=>a.onclick=()=>tg(false));
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
