@@ -416,13 +416,15 @@ html[dir=rtl] .btn:hover svg:not(.flip){transform:translateX(-5px)}
 @media (max-width:700px){.aur i{filter:none}.pv::before{animation-duration:10s}}
 @media(prefers-reduced-motion:reduce){.pf.rv .pinfo>*,.pf.rv .pv,.tzg .tz.rv{opacity:1!important;transform:none!important}#fx,.aur{display:none}body{animation:none}.pv::before{animation:none}}
 .links a:first-child{display:none}
-.pbtn{margin-inline-start:auto;display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;position:relative;overflow:hidden;white-space:nowrap;box-shadow:0 8px 26px -8px rgba(255,90,100,.55);transition:transform .3s var(--ease),box-shadow .3s}
-.pbtn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(255,90,100,.7)}.pbtn:active{transform:scale(.96)}
-.pbtn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:sheen 4.5s var(--ease) infinite}
-.pbtn{flex:0 0 auto}.nv .lg,.nv .burger{flex:0 0 auto}.nv .pbtn+.links{margin-inline-start:0}
-@media(max-width:980px){.nv .links{display:none}}
-@media(max-width:480px){.nv{gap:8px}.pbtn{padding:8px 14px;font-size:13px}.nv .lg{padding-inline:12px}}
 body[data-page=home] #work{display:none}
+
+.pbtn{position:fixed;top:13px;right:16px;z-index:61;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 28px -8px rgba(255,90,100,.5),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.pbtn:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.1));box-shadow:0 12px 32px -8px rgba(255,90,100,.7),inset 0 1px 0 rgba(255,255,255,.4)}.pbtn:active{transform:scale(.96)}
+.pbtn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:sheen 4.5s var(--ease) infinite}
+.nv .lg,.nv .burger{flex:0 0 auto}
+@media(max-width:1300px){.nv{padding-right:118px}}
+@media(max-width:980px){.nv .links{display:none}}
+@media(max-width:480px){.pbtn{right:12px;height:42px;top:14px;padding:0 15px;font-size:13px}.nv{gap:8px;padding-right:100px}.nv .lg{padding-inline:12px}}body.mo .pbtn{opacity:0;pointer-events:none}
 </style>
 </head>
 <body data-page="projects">
@@ -430,11 +432,11 @@ body[data-page=home] #work{display:none}
 
 <nav id="nav"><div class="wrap nv">
  <a href="#top" class="logo" aria-label="Maria Moufeed home"><b>M</b><i>.Moufeed</i></a>
- <a href="#work" class="pbtn" data-t="4">Projects</a>
-<div class="links"><a href="#work" data-t="4">Projects</a><a href="#about" data-t="5">About</a><a href="#services" data-t="6">What I do</a><a href="#contact" class="btn p sm" data-wa data-t="7">Contact me</a></div>
+ <div class="links"><a href="#work" data-t="4">Projects</a><a href="#about" data-t="5">About</a><a href="#services" data-t="6">What I do</a><a href="#contact" class="btn p sm" data-wa data-t="7">Contact me</a></div>
  <button class="lg" id="lang" type="button" aria-label="Switch language">العربية</button>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button>
 </div></nav>
+<a href="#work" class="pbtn" data-t="4">Projects</a>
 <div class="mmb" id="mmb"></div>
 <div class="mm" id="mm"><a href="#work" data-t="4">Projects</a><a href="#about" data-t="5">About</a><a href="#services" data-t="6">What I do</a><a href="#contact" data-t="8">Contact</a><button class="lg mml" id="lang2" type="button" aria-label="Switch language"></button></div>
 
@@ -658,6 +660,7 @@ addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(par)}},
 /* soft page-out when opening another page of this site */
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||RM)return;e.preventDefault();body.classList.add("pgout");setTimeout(()=>{location.href=a.href},200)});
 addEventListener("pageshow",()=>body.classList.remove("pgout"));
+{const mm=document.getElementById("mm");if(mm)new MutationObserver(()=>body.classList.toggle("mo",mm.classList.contains("on"))).observe(mm,{attributes:true,attributeFilter:["class"]})}
 setTimeout(()=>{arm();spot();par()},0);
 })();
 </script>
