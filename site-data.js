@@ -9,6 +9,7 @@ window.SITE = {
   brandMark: window.__IMG["7arch-mark.png"],
   links: { brand: "https://urban-laurel-fg57.here.now/" },
 
+  heroDevices: { phone: window.__IMG["nexora-phone.jpg"] },
   profile: {
     name: "Maria Moufeed Khaleel",          // full English name (update when she sends it)
     role: "Web designer & developer",
