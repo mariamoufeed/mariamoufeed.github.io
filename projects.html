@@ -430,7 +430,8 @@ body[data-page=home] #work{display:none}
 .stage.pt .portrait{overflow:visible}
 .stage.pt .portrait img{position:relative;border-radius:28px}
 .stage.pt .portrait::before{content:"";position:absolute;inset:-14px;border-radius:36px;background:var(--grad);opacity:.5;filter:blur(30px)}
-.ab{grid-template-columns:1fr!important;max-width:820px;margin-inline:0!important}
+/* About text keeps its original column width and wrapping */
+@media(min-width:981px){.ab{grid-template-columns:minmax(0,calc((100% - 70px)*.6))!important;justify-content:start}}
 </style>
 </head>
 <body data-page="projects">
