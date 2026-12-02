@@ -58,7 +58,7 @@ window.SITE = {
         tags: ["علامة تجارية", "صفحة هبوط", "لوحة متحرّكة", "6 لغات، مع تبديل عربي/إنجليزي"]
       },
       highlights: [],
-      images: { desktop: window.__IMG["nexora-desktop.jpg"], phone: window.__IMG["nexora-phone.jpg"], extra: [] },
+      images: { desktop: window.__IMG["nexora-desktop.jpg"], phone: "", extra: [] },
       logo: window.__IMG["7arch-logo.png"], logoBg: "#0a0a0a"
     }
 
@@ -90,7 +90,7 @@ window.SITE = {
         "Seasonal offers that switch on and off by date, with no change to base prices",
         "Fully right-to-left Arabic with an English switch"
       ],
-      images: { desktop: window.__IMG["dan-desktop.jpg"], phone: window.__IMG["dan-m-hero.jpg"], extra: [] },
+      images: { desktop: window.__IMG["dan-desktop.jpg"], phone: "", extra: [] },
       logo: window.__IMG["dan-logo-real.webp"], logoBg: "transparent"
     }
     ,
@@ -108,7 +108,7 @@ window.SITE = {
         tags: ["EasyOrder", "متجر إلكتروني", "عناية بالبشرة وعطور", "كل الأجهزة"]
       },
       highlights: [],
-      images: { desktop: window.__IMG["secret-desktop.jpg"], phone: window.__IMG["secret-phone.jpg"], extra: [] },
+      images: { desktop: window.__IMG["secret-desktop.jpg"], phone: "", extra: [] },
       logo: window.__IMG["secret-logo.png"], logoBg: "#f6efe6"
     },
     {
@@ -125,7 +125,7 @@ window.SITE = {
         tags: ["عربي + إنجليزي", "معارض صور للخدمات", "آراء العملاء", "حجز زيارة"]
       },
       highlights: [],
-      images: { desktop: window.__IMG["memok-desktop.jpg"], phone: window.__IMG["memok-phone.jpg"], extra: [] },
+      images: { desktop: window.__IMG["memok-desktop.jpg"], phone: "", extra: [] },
       logo: window.__IMG["memok-logo.svg"], logoBg: "transparent"
       /* video: { url: "https://www.facebook.com/..." }  <- optional video for any project */
     }
