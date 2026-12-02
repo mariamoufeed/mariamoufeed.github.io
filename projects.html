@@ -529,6 +529,7 @@ body[data-page=home] #work{display:none}
 <script src="img-memok-desktop.js"></script>
 <script src="img-memok-logo.js"></script>
 <script src="img-nexora-desktop.js"></script>
+<script src="img-nexora-phone.js"></script>
 <script src="img-secret-desktop.js"></script>
 <script src="img-secret-logo.js"></script>
 <script src="site-data.js"></script>
@@ -625,6 +626,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers
  document.querySelectorAll(".btn.p,.btn.g").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.22}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")})}
 })();
 </script>
+<script>(function(){var hp=document.getElementById("heroPhone"),d=(window.SITE||{}).heroDevices;if(hp&&d&&d.phone)hp.src=d.phone})()</script>
 <script>(()=>{
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const body=document.body;
