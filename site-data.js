@@ -15,7 +15,7 @@ window.SITE = {
     role: "Web designer & developer",
     tag: "Founder of 7.arch",           // small label on the photo; leave empty to hide
     intro: "I design and build websites, from the first sketch to the live link. This is my portfolio: the projects I've made and the skills I use.",
-    photo: window.__IMG["maria_c1201.jpg"],                        // e.g. window.__IMG["maria.jpg"]  (leave empty for the monogram)
+    photo: window.__IMG["maria-hero.jpg"],                        // e.g. window.__IMG["maria.jpg"]  (leave empty for the monogram)
     bio: "I'm a web designer and developer. I like websites that work beautifully on every screen, are clear to use and unmistakably the brand's own. Under my brand 7.arch I build sites for small businesses, including online ordering that sends the order to WhatsApp.",
     education: [],                    // e.g. [{ title: "B.Sc. Computer Science", place: "University", years: "2021 - 2025" }]
     courses: [
